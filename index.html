@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALAXY GAMES | عالم الألعاب</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --accent: #00d2ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* شريط التنقل المعدل */
+        nav {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .user-logo-container {
+            position: relative;
+            width: 55px;
+            height: 55px;
+        }
+
+        .user-logo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            object-fit: cover;
+            box-shadow: 0 0 15px var(--accent);
+            transition: 0.3s;
+        }
+
+        .user-logo-container:hover .user-logo {
+            filter: brightness(0.6);
+        }
+
+        .user-logo-container::after {
+            content: "تغيير";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .user-logo-container:hover::after {
+            opacity: 1;
+        }
+
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: 0.4s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .game-icon { font-size: 70px; margin-bottom: 20px; display: block; }
+
+        .play-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #game-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: none;
+            flex-direction: column;
+            z-index: 10000;
+        }
+
+        .close-bar {
+            background: #111;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        #game-frame { width: 100%; height: 100%; border: none; }
+
+        .exit-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-section" onclick="document.getElementById('logoInput').click()">
+        <div class="user-logo-container">
+            <img src="1000000183.jpg" id="displayLogo" alt="Galaxy Logo" class="user-logo">
+        </div>
+        <span class="brand-name">GALAXY GAMES</span>
+        <input type="file" id="logoInput" hidden accept="image/*" onchange="updateLogo(this)">
+    </div>
+    <div class="nav-menu">
+        <a href="#">الرئيسية</a>
+        <a href="#" onclick="alert('اضغط على الشعار لتغيير صورتك من الاستوديو!')">⚙️ الإعدادات</a>
+    </div>
+</nav>
+
+<header>
+    <h1>مركز ألعاب جالاكسي 🎮</h1>
+    <p>استمتع بأفضل تجربة ألعاب مباشرة من متصفحك</p>
+</header>
+
+<div class="container">
+    <div class="game-card">
+        <span class="game-icon">🍄</span>
+        <h3>ماريو القفاز</h3>
+        <button class="play-btn" onclick="openGame(1)">إبدا اللعب</button>
+    </div>
+
+    <div class="game-card">
+        <span class="game-icon">🚀</span>
+        <h3>حامي المجرة</h3>
+        <button class="play-btn" onclick="openGame(2)">إبدا اللعب</button>
+    </div>
+
+    <div class="game-card">
+        <span class="game-icon">🌀</span>
+        <h3>المتاهة المضيئة</h3>
+        <button class="play-btn" onclick="openGame(3)">إبدا اللعب</button>
+    </div>
+</div>
+
+<div id="game-overlay">
+    <div class="close-bar">
+        <span id="current-title" style="color: #00d2ff; font-weight: bold; font-size: 1.2rem;">جاري تشغيل اللعبة...</span>
+        <button class="exit-btn" onclick="closeGame()">خروج ×</button>
+    </div>
+    <iframe id="game-frame"></iframe>
+</div>
+
+<footer>
+    <p>© 2026 GALAXY GAMES - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+    // وظيفة تغيير اللوغو باختيار صورة من الجهاز
+    function updateLogo(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('displayLogo').src = e.target.result;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // أكواد الألعاب مدمجة للتشغيل الفوري
+    const game1_src = `<!DOCTYPE html> <html lang="ar"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <title>ماريو القفاز</title> <style> body { margin: 0; padding: 0; overflow: hidden; background: linear-gradient(to bottom, #5c94fc, #9290ff); font-family: 'Arial', sans-serif; touch-action: none; } canvas { display: block; } #ui { position: absolute; top: 20px; width: 100%; text-align: center; color: white; font-size: 28px; pointer-events: none; text-shadow: 2px 2px 5px #000; z-index: 10; } #msg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; display: none; background: rgba(0,0,0,0.8); padding: 30px; border-radius: 15px; border: 4px solid #fff; } button { padding: 10px 20px; font-size: 18px; cursor: pointer; background: #e74c3c; color: white; border: none; border-radius: 5px; } </style> </head> <body> <div id="ui">النقاط: <span id="score">0</span></div> <div id="msg"> <h1>سقط ماريو!</h1> <p id="finalScore"></p> <button onclick="resetGame()">حاول مرة أخرى</button> </div> <canvas id="gameCanvas"></canvas> <script> const canvas = document.getElementById('gameCanvas'); const ctx = canvas.getContext('2d'); const scoreElement = document.getElementById('score'); const msg = document.getElementById('msg'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; let score = 0; let gameActive = true; let groundY = canvas.height - 20; const player = { x: canvas.width / 2, y: canvas.height - 100, w: 40, h: 40, vx: 0, vy: 0, gravity: 0.35, jump: -12 }; const clouds = []; const cloudWidth = 90; const cloudHeight = 18; function initClouds() { clouds.length = 0; for (let i = 0; i < 7; i++) { clouds.push({ x: Math.random() * (canvas.width - cloudWidth), y: canvas.height - (i * 130) - 150 }); } } window.addEventListener('touchstart', (e) => { if (!gameActive) return; const touchX = e.touches[0].clientX; player.vx = (touchX < canvas.width / 2) ? -6 : 6; }); window.addEventListener('touchend', () => player.vx = 0); window.addEventListener('keydown', (e) => { if (e.key === "ArrowLeft") player.vx = -7; if (e.key === "ArrowRight") player.vx = 7; }); window.addEventListener('keyup', () => player.vx = 0); function resetGame() { score = 0; gameActive = true; groundY = canvas.height - 20; player.y = canvas.height - 100; player.x = canvas.width / 2; player.vy = 0; scoreElement.innerText = score; msg.style.display = "none"; initClouds(); animate(); } function drawMario(x, y) { ctx.fillStyle = "red"; ctx.fillRect(x - 15, y - 20, 30, 10); ctx.fillStyle = "#ffdbac"; ctx.fillRect(x - 12, y - 10, 24, 15); ctx.fillStyle = "blue"; ctx.fillRect(x - 15, y + 5, 30, 15); ctx.fillStyle = "red"; ctx.fillRect(x - 15, y + 5, 5, 10); ctx.fillRect(x + 10, y + 5, 5, 10); } function update() { if (!gameActive) return; player.vy += player.gravity; player.y += player.vy; player.x += player.vx; if (groundY < canvas.height + 50) { if (player.y + 20 > groundY && player.vy > 0) { player.vy = player.jump; } } if (player.x < 0) player.x = canvas.width; if (player.x > canvas.width) player.x = 0; if (player.y < canvas.height / 2) { let diff = canvas.height / 2 - player.y; player.y = canvas.height / 2; groundY += diff; clouds.forEach(cloud => { cloud.y += diff; if (cloud.y > canvas.height) { cloud.y = 0; cloud.x = Math.random() * (canvas.width - cloudWidth); score++; scoreElement.innerText = score; } }); } clouds.forEach(cloud => { if ( player.vy > 0 && player.y + 20 > cloud.y && player.y + 20 < cloud.y + cloudHeight && player.x + 15 > cloud.x && player.x - 15 < cloud.x + cloudWidth ) { player.vy = player.jump; } }); if (player.y > canvas.height + 100) { gameActive = false; document.getElementById('finalScore').innerText = "نقاطك: " + score; msg.style.display = "block"; } } function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); if (groundY < canvas.height + 50) { ctx.fillStyle = "#2ecc71"; ctx.fillRect(0, groundY, canvas.width, 40); ctx.fillStyle = "#27ae60"; ctx.fillRect(0, groundY, canvas.width, 5); } ctx.fillStyle = "white"; clouds.forEach(cloud => { ctx.beginPath(); ctx.roundRect(cloud.x, cloud.y, cloudWidth, cloudHeight, 8); ctx.fill(); }); drawMario(player.x, player.y); update(); if (gameActive) requestAnimationFrame(animate); } initClouds(); animate(); <\/script> </body> </html>`;
+
+    const game2_src = `<!DOCTYPE html> <html lang="ar" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <title>حامي المجرة</title> <style> body { margin: 0; overflow: hidden; background-color: #020205; font-family: 'Segoe UI', sans-serif; touch-action: none; } #game-ui { position: absolute; top: 15px; width: 100%; display: flex; justify-content: space-around; color: #00d2ff; font-size: 20px; font-weight: bold; z-index: 10; pointer-events: none; text-shadow: 0 0 10px #00d2ff; } #game-over { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; display: none; background: rgba(5, 5, 15, 0.95); padding: 40px; border: 2px solid #00d2ff; border-radius: 20px; box-shadow: 0 0 50px #00d2ff; z-index: 20; } button { padding: 12px 30px; font-size: 18px; background: #00d2ff; color: #020205; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; } </style> </head> <body> <div id="game-ui"> <div>النقاط: <span id="score">0</span></div> <div style="color: #ffcc00;">المستوى: <span id="level">1</span></div> </div> <div id="game-over"> <h1 id="over-title">انتهت المهمة!</h1> <p id="final-score" style="font-size: 20px; margin-bottom: 20px;"></p> <button onclick="restartGame()">إعادة إقلاع</button> </div> <canvas id="gameCanvas"></canvas> <script> const canvas = document.getElementById('gameCanvas'); const ctx = canvas.getContext('2d'); const scoreElement = document.getElementById('score'); const levelElement = document.getElementById('level'); const gameOverScreen = document.getElementById('game-over'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; let score = 0, level = 1, isGameOver = false, frame = 0; let bullets = [], enemies = [], powerUps = [], particles = []; let tripleShotTimer = 0; const player = { x: canvas.width / 2, y: canvas.height - 120, w: 50, h: 50 }; const enemyColors = ["#ff3366", "#ff9933", "#9933ff", "#33ff99", "#ffff33"]; const updatePos = (clientX) => { if (!isGameOver) player.x = clientX - player.w / 2; }; window.addEventListener('touchmove', (e) => updatePos(e.touches[0].clientX)); window.addEventListener('mousemove', (e) => updatePos(e.clientX)); setInterval(() => { if (isGameOver) return; if (tripleShotTimer > 0) { bullets.push({x: player.x + 25, y: player.y, vx: 0}, {x: player.x, y: player.y + 20, vx: -2}, {x: player.x + 50, y: player.y + 20, vx: 2}); tripleShotTimer--; } else { bullets.push({x: player.x + 25, y: player.y, vx: 0}); } }, 150); function spawnEnemy() { if (isGameOver) return; const size = Math.random() * 30 + 30; const shapes = ['triangle', 'circle', 'square', 'diamond']; enemies.push({ x: Math.random() * (canvas.width - size), y: -size, size: size, type: shapes[Math.floor(Math.random() * shapes.length)], color: enemyColors[Math.floor(Math.random() * enemyColors.length)], speed: (Math.random() * 2 + 2) + (level * 0.4), hp: Math.ceil(level / 2), rotate: 0, rotSpeed: (Math.random() - 0.5) * 0.1 }); if (Math.random() < 0.05) powerUps.push({x: Math.random()*(canvas.width-30), y: -30, size: 25}); } setInterval(spawnEnemy, 800 - (level * 20)); function drawPlayer(x, y) { ctx.save(); ctx.shadowBlur = 15; ctx.shadowColor = tripleShotTimer > 0 ? "#00ff66" : "#00d2ff"; ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(x + 25, y); ctx.lineTo(x + 5, y + 45); ctx.lineTo(x + 45, y + 45); ctx.fill(); ctx.fillStyle = "#333"; ctx.fillRect(x - 5, y + 25, 15, 20); ctx.fillRect(x + 40, y + 25, 15, 20); ctx.fillStyle = tripleShotTimer > 0 ? "#00ff66" : "#00d2ff"; ctx.beginPath(); ctx.moveTo(x + 20, y + 45); ctx.lineTo(x + 25, y + 55 + Math.random()*10); ctx.lineTo(x + 30, y + 45); ctx.fill(); ctx.restore(); } function drawEnemy(en) { ctx.save(); ctx.translate(en.x + en.size/2, en.y + en.size/2); en.rotate += en.rotSpeed; ctx.rotate(en.rotate); ctx.fillStyle = en.color; ctx.shadowBlur = 10; ctx.shadowColor = en.color; ctx.beginPath(); if (en.type === 'triangle') { ctx.moveTo(0, -en.size/2); ctx.lineTo(-en.size/2, en.size/2); ctx.lineTo(en.size/2, en.size/2); } else if (en.type === 'circle') { ctx.arc(0, 0, en.size/2, 0, Math.PI*2); } else if (en.type === 'diamond') { ctx.moveTo(0, -en.size/2); ctx.lineTo(en.size/2, 0); ctx.lineTo(0, en.size/2); ctx.lineTo(-en.size/2, 0); } else { ctx.rect(-en.size/2, -en.size/2, en.size, en.size); } ctx.fill(); ctx.restore(); } function update() { if (isGameOver) return; frame++; bullets.forEach((b, i) => { b.y -= 12; b.x += b.vx || 0; if (b.y < 0) bullets.splice(i, 1); }); powerUps.forEach((p, i) => { p.y += 3; if (p.y+p.size > player.y && p.x < player.x+player.w && p.x+p.size > player.x) { tripleShotTimer = 60; powerUps.splice(i, 1); } }); enemies.forEach((en, i) => { en.y += en.speed; if (en.y + en.size > player.y + 10 && en.x < player.x + player.w && en.x + en.size > player.x) { isGameOver = true; gameOverScreen.style.display = "block"; document.getElementById('final-score').innerText = 'النقاط: ' + score; } bullets.forEach((b, bi) => { if (b.x < en.x + en.size && b.x + 5 > en.x && b.y < en.y + en.size && b.y + 15 > en.y) { bullets.splice(bi, 1); en.hp--; if (en.hp <= 0) { enemies.splice(i, 1); score += 20; scoreElement.innerText = score; if (score >= level * 400) { level++; levelElement.innerText = level; } } } }); if (en.y > canvas.height) enemies.splice(i, 1); }); } function draw() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#fff"; for(let i=0; i<20; i++) ctx.fillRect((i*177)%canvas.width, (i*123 + frame*3)%canvas.height, 1, 1); drawPlayer(player.x, player.y); bullets.forEach(b => { ctx.fillStyle = tripleShotTimer > 0 ? "#00ff66" : "#fff"; ctx.fillRect(b.x, b.y, 3, 15); }); enemies.forEach(en => drawEnemy(en)); powerUps.forEach(p => { ctx.fillStyle = "#00ff66"; ctx.fillRect(p.x, p.y, p.size, p.size); ctx.fillStyle="#000"; ctx.fillText("⚡", p.x+5, p.y+18); }); update(); if (!isGameOver) requestAnimationFrame(draw); } function restartGame() { score = 0; level = 1; bullets = []; enemies = []; powerUps = []; tripleShotTimer = 0; isGameOver = false; scoreElement.innerText = "0"; levelElement.innerText = "1"; gameOverScreen.style.display = "none"; draw(); } draw(); <\/script> </body> </html>`;
+
+    const game3_src = `<!DOCTYPE html> <html lang="ar" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <title>المتاهة المضيئة</title> <style> body { margin: 0; overflow: hidden; background-color: #222; font-family: 'Segoe UI', sans-serif; touch-action: none; } #ui { position: absolute; top: 15px; width: 100%; display: flex; justify-content: space-around; color: white; font-size: 20px; font-weight: bold; z-index: 10; pointer-events: none; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); } #game-over { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; display: none; background: rgba(0, 0, 0, 0.8); padding: 40px; border: 2px solid #fff; border-radius: 20px; z-index: 20; } button { padding: 12px 30px; font-size: 18px; background: #fff; color: #000; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; } #instruction { position: absolute; bottom: 20px; width: 100%; text-align: center; color: white; font-size: 18px; font-weight: bold; text-shadow: 1px 1px 5px #000; } </style> </head> <body> <div id="ui"> <div>المستوى: <span id="level">1</span></div> <div>الوقت: <span id="timer">30</span></div> </div> <div id="instruction">المس الكرة للانطلاق</div> <div id="game-over"> <h1 id="status-title">انتهت المحاولة!</h1> <button onclick="restartGame()">حاول مجدداً</button> </div> <canvas id="gameCanvas"></canvas> <script> const canvas = document.getElementById('gameCanvas'); const ctx = canvas.getContext('2d'); const timerElement = document.getElementById('timer'); const levelElement = document.getElementById('level'); const gameOverScreen = document.getElementById('game-over'); const instruction = document.getElementById('instruction'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; let level = 1, timeLeft = 30, isGameOver = false, frame = 0; let isMoving = false; let hasShield = true; const bgColors = [ ["#4facfe", "#00f2fe"], ["#43e97b", "#38f9d7"], ["#fa709a", "#fee140"] ]; const player = { x: 60, y: 60, r: 14, targetX: 60, targetY: 60, color: "#fff" }; const goal = { x: canvas.width - 60, y: canvas.height - 60, r: 28 }; let enemies = []; function initLevel() { player.x = 60; player.y = 60; player.targetX = 60; player.targetY = 60; timeLeft = Math.max(10, 35 - (level * 2)); isMoving = false; hasShield = true; instruction.style.display = "block"; enemies = []; for(let i=0; i < level + 3; i++) { enemies.push({ x: Math.random() * (canvas.width - 150) + 100, y: Math.random() * (canvas.height - 150) + 100, r: Math.random() * 15 + 15, vx: (Math.random() - 0.5) * (4 + level), vy: (Math.random() - 0.5) * (4 + level) }); } } const handleMove = (e) => { if (isGameOver) return; const rect = canvas.getBoundingClientRect(); const clientX = e.touches ? e.touches[0].clientX : e.clientX; const clientY = e.touches ? e.touches[0].clientY : e.clientY; player.targetX = clientX - rect.left; player.targetY = clientY - rect.top; if (!isMoving) { let distFromStart = Math.hypot(player.targetX - 60, player.targetY - 60); if (distFromStart > 15) { isMoving = true; hasShield = false; instruction.style.display = "none"; } } }; window.addEventListener('mousemove', handleMove); window.addEventListener('touchmove', (e) => { e.preventDefault(); handleMove(e); }, {passive: false}); function drawBackground() { let colorIndex = (level - 1) % bgColors.length; let grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height); grad.addColorStop(0, bgColors[colorIndex][0]); grad.addColorStop(1, bgColors[colorIndex][1]); ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height); } function update() { if (isGameOver) return; player.x += (player.targetX - player.x) * 0.15; player.y += (player.targetY - player.y) * 0.15; enemies.forEach(en => { en.x += en.vx; en.y += en.vy; if (en.x < en.r || en.x > canvas.width - en.r) en.vx *= -1; if (en.y < en.r || en.y > canvas.height - en.r) en.vy *= -1; const dist = Math.hypot(player.x - en.x, player.y - en.y); if (dist < player.r + en.r && !hasShield) endGame("اصطدمت بالظل!"); }); const distToGoal = Math.hypot(player.x - goal.x, player.y - goal.y); if (distToGoal < player.r + goal.r) { level++; levelElement.innerText = level; initLevel(); } if (frame % 60 === 0 && isMoving) { timeLeft--; timerElement.innerText = timeLeft; if (timeLeft <= 0) endGame("انتهى الوقت!"); } } function draw() { drawBackground(); ctx.strokeStyle = "white"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(goal.x, goal.y, goal.r + Math.sin(frame*0.1)*5, 0, Math.PI*2); ctx.stroke(); enemies.forEach(en => { ctx.fillStyle = "rgba(0,0,0,0.9)"; ctx.beginPath(); ctx.arc(en.x, en.y, en.r, 0, Math.PI*2); ctx.fill(); }); ctx.fillStyle = "white"; ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI*2); ctx.fill(); frame++; update(); if (!isGameOver) requestAnimationFrame(draw); } function endGame(text) { isGameOver = true; document.getElementById('status-title').innerText = text; gameOverScreen.style.display = "block"; } function restartGame() { level = 1; isGameOver = false; frame = 0; levelElement.innerText = level; gameOverScreen.style.display = "none"; initLevel(); draw(); } initLevel(); draw(); <\/script> </body> </html>`;
+
+    function openGame(id) {
+        const overlay = document.getElementById('game-overlay');
+        const frame = document.getElementById('game-frame');
+        const titleText = document.getElementById('current-title');
+        
+        overlay.style.display = 'flex';
+        
+        if (id === 1) {
+            titleText.innerText = "ماريو القفاز 🍄";
+            frame.srcdoc = game1_src;
+        } else if (id === 2) {
+            titleText.innerText = "حامي المجرة 🚀";
+            frame.srcdoc = game2_src;
+        } else if (id === 3) {
+            titleText.innerText = "المتاهة المضيئة 🌀";
+            frame.srcdoc = game3_src;
+        }
+    }
+
+    function closeGame() {
+        document.getElementById('game-overlay').style.display = 'none';
+        document.getElementById('game-frame').srcdoc = "";
+    }
+</script>
+</body>
+</html>
+
